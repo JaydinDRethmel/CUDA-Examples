@@ -12,7 +12,7 @@ __global__ void adjustBrightness(unsigned char *image, int width, int height,
 
     if (x < width && y < height) {
         int pixelIdx = (y * width + x) * channels;
-        for (int c = 0; c < channels; c++) {
+        for (int c = 0; c < channels && c < 3; c++) {
             float val = image[pixelIdx + c] * factor;
             // Clamp to [0, 255]
             image[pixelIdx + c] = (unsigned char)fminf(fmaxf(val, 0.0f), 255.0f);
@@ -21,7 +21,7 @@ __global__ void adjustBrightness(unsigned char *image, int width, int height,
 }
 
 int main() {
-    int width = 3840, height = 2160, channels = 3;  // 4K RGB image
+    int width = 3840, height = 2160, channels = 4;  // 4K RGBA image
     size_t imageBytes = width * height * channels * sizeof(unsigned char);
 
     unsigned char *h_image = (unsigned char *)malloc(imageBytes);

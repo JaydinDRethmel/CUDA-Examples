@@ -44,7 +44,7 @@ int main() {
     vectorAdd<<<gridSize, blockSize>>>(d_a, d_b, d_c, n);
 
     // Copy result device -> host
-    cudaMemcpy(h_c, d_a, bytes, cudaMemcpyDeviceToHost);
+    cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost);
 
     // Verify
     for (int i = 0; i < n; i++) {
